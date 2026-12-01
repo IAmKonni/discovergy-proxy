@@ -14,6 +14,19 @@ This project was previously called `discovergy-proxy` (Discovergy has been renam
 
 ## Installation / Setup
 
+The image is available for `linux/amd64` and `linux/arm64` (e.g. Raspberry Pi 4/5 with a 64-bit OS) from two registries:
+
+* Docker Hub: `iamkonni/inexogy-proxy`
+* GitHub Container Registry: `ghcr.io/iamkonni/inexogy-proxy`
+
+Image tags:
+
+| Tag | Description |
+|---|---|
+| `latest` | Current state of the `master` branch |
+| `2.1.0`, `2.1`, `2` | Released versions (`x.y.z` is fixed, `x.y` and `x` move to the newest matching release) |
+| `<commit sha>` | A specific commit |
+
 The REST endpoint is exposed on port 8080.
 
 Example docker-compose file. Replace the environment variables with your personal inexogy credentials.
@@ -93,6 +106,18 @@ Requirements: Java 21 and Docker. Maven is provided via the wrapper.
 docker build -f src/main/docker/Dockerfile.native-distroless -t inexogy-proxy .
 ```
 
-The GitHub Action runs the tests on every push and pull request, builds the native image
-and pushes it to Docker Hub on pushes to `master`. It needs the repository secrets
-`DOCKER_USER` and `DOCKER_PASSWORD` (a Docker Hub access token).
+The GitHub Action runs the tests on every push and pull request. It builds the native
+executable on an amd64 and an arm64 runner and combines both into one multi-arch image
+(`src/main/docker/Dockerfile.native-multiarch`).
+
+Publishing (not on pull requests):
+
+* push to `master` → tags `latest` and the commit SHA
+* published GitHub release with a SemVer tag (e.g. `v2.1.0`) → tags `2.1.0`, `2.1`, `2` and the commit SHA
+
+The image is pushed to Docker Hub and to the GitHub Container Registry. Docker Hub needs
+the repository secrets `DOCKER_USER` and `DOCKER_PASSWORD` (a Docker Hub access token);
+GHCR uses the built-in `GITHUB_TOKEN`.
+
+Release workflow: bump `<version>` in `pom.xml`, merge to `master`, then create a GitHub
+release with the tag `v<version>`.
