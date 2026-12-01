@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 env:
-  IMAGE_NAME: discovergy-proxy
+  IMAGE_NAME: inexogy-proxy
 
 jobs:
   test:

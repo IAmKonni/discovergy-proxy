@@ -1,4 +1,4 @@
-package rocks.konrath.discovergy.client;
+package rocks.konrath.inexogy.client;
 
 import java.io.IOException;
 import java.net.URI;
@@ -23,7 +23,7 @@ import org.jboss.logging.Logger;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import rocks.konrath.discovergy.client.OAuth1Signer.Credentials;
+import rocks.konrath.inexogy.client.OAuth1Signer.Credentials;
 
 /**
  * Client for the inexogy (formerly Discovergy) REST API
@@ -37,22 +37,22 @@ public class InexogyClient {
 
 	private static final Logger LOG = Logger.getLogger(InexogyClient.class);
 
-	@ConfigProperty(name = "discovergy.base-url", defaultValue = "https://api.inexogy.com/public/v1")
+	@ConfigProperty(name = "inexogy.base-url", defaultValue = "https://api.inexogy.com/public/v1")
 	String baseUrl;
 
-	@ConfigProperty(name = "discovergy.email")
+	@ConfigProperty(name = "inexogy.email")
 	String email;
 
-	@ConfigProperty(name = "discovergy.password")
+	@ConfigProperty(name = "inexogy.password")
 	String password;
 
-	@ConfigProperty(name = "discovergy.clientid")
+	@ConfigProperty(name = "inexogy.clientid")
 	String clientId;
 
-	@ConfigProperty(name = "discovergy.timeout", defaultValue = "PT15S")
+	@ConfigProperty(name = "inexogy.timeout", defaultValue = "PT15S")
 	Duration timeout;
 
-	@ConfigProperty(name = "discovergy.token-lifetime", defaultValue = "PT24H")
+	@ConfigProperty(name = "inexogy.token-lifetime", defaultValue = "PT24H")
 	Duration tokenLifetime;
 
 	@Inject

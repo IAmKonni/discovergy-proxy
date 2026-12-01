@@ -1,4 +1,4 @@
-package rocks.konrath.discovergy;
+package rocks.konrath.inexogy;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.is;
@@ -16,14 +16,14 @@ import org.junit.jupiter.api.Test;
 
 import io.quarkus.test.common.WithTestResource;
 import io.quarkus.test.junit.QuarkusTest;
-import rocks.konrath.discovergy.client.FakeInexogyApi;
+import rocks.konrath.inexogy.client.FakeInexogyApi;
 
 @QuarkusTest
 @WithTestResource(FakeInexogyApi.class)
 class LastReadingResourceTest {
 
 	@Inject
-	@ConfigProperty(name = "discovergy.base-url")
+	@ConfigProperty(name = "inexogy.base-url")
 	String apiBaseUrl;
 
 	@Test

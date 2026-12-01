@@ -1,4 +1,4 @@
-package rocks.konrath.discovergy;
+package rocks.konrath.inexogy;
 
 import java.io.IOException;
 import java.util.Map;
@@ -14,8 +14,8 @@ import jakarta.ws.rs.core.Response;
 
 import org.jboss.logging.Logger;
 
-import rocks.konrath.discovergy.client.InexogyClient;
-import rocks.konrath.discovergy.client.InexogyClient.ApiResponse;
+import rocks.konrath.inexogy.client.InexogyClient;
+import rocks.konrath.inexogy.client.InexogyClient.ApiResponse;
 
 /**
  * Exposes the {@code /last_reading} endpoint of the inexogy API without authorization.

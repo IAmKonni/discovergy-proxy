@@ -5,10 +5,10 @@
 	<modelVersion>4.0.0</modelVersion>
 
 	<groupId>rocks.konrath</groupId>
-	<artifactId>discovergy-proxy</artifactId>
+	<artifactId>inexogy-proxy</artifactId>
 	<version>2.0.0</version>
-	<name>discovergy-proxy</name>
-	<description>Proxy for the inexogy (formerly Discovergy) API that hides the OAuth 1.0a authorization</description>
+	<name>inexogy-proxy</name>
+	<description>Proxy for the inexogy API that hides the OAuth 1.0a authorization</description>
 
 	<properties>
 		<maven.compiler.release>21</maven.compiler.release>

@@ -1,4 +1,4 @@
-package rocks.konrath.discovergy.client;
+package rocks.konrath.inexogy.client;
 
 import java.net.URI;
 import java.net.URLDecoder;

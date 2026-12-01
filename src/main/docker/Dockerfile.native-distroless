@@ -7,8 +7,8 @@
 #
 # Then build and run the image:
 #
-#   docker build -f src/main/docker/Dockerfile.native-distroless -t discovergy-proxy .
-#   docker run -i --rm -p 8080:8080 discovergy-proxy
+#   docker build -f src/main/docker/Dockerfile.native-distroless -t inexogy-proxy .
+#   docker run -i --rm -p 8080:8080 inexogy-proxy
 ###
 FROM quay.io/quarkus/quarkus-distroless-image:2.0
 COPY target/*-runner /application
