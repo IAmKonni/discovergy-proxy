@@ -1,0 +1,26 @@
+####
+# Multi-arch variant of Dockerfile.native-distroless, used by the GitHub Action.
+#
+# It expects one native executable per architecture, built on a runner of that
+# architecture:
+#
+#   target/runner-amd64/*-runner
+#   target/runner-arm64/*-runner
+#
+# and is built with:
+#
+#   docker buildx build --platform linux/amd64,linux/arm64 \
+#     -f src/main/docker/Dockerfile.native-multiarch .
+#
+# The Dockerfile only copies files (no RUN), so no QEMU emulation is needed.
+# For a local single-arch build use Dockerfile.native-distroless.
+###
+FROM quay.io/quarkus/quarkus-distroless-image:2.0
+ARG TARGETARCH
+# --chmod because workflow artifacts don't keep the executable bit
+COPY --chmod=0755 target/runner-${TARGETARCH}/*-runner /application
+
+EXPOSE 8080
+USER nonroot
+
+ENTRYPOINT ["/application", "-Dquarkus.http.host=0.0.0.0"]
