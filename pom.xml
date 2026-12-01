@@ -6,7 +6,7 @@
 
 	<groupId>rocks.konrath</groupId>
 	<artifactId>inexogy-proxy</artifactId>
-	<version>2.0.0</version>
+	<version>2.0.1</version>
 	<name>inexogy-proxy</name>
 	<description>Proxy for the inexogy API that hides the OAuth 1.0a authorization</description>
 
