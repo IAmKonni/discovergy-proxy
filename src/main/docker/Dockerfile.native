@@ -1,5 +1,5 @@
 ####
-# Native (no JVM) image based on the UBI 9 micro image.
+# Native (no JVM) image based on the UBI 10 micro image (required for native executables built with Quarkus 4).
 #
 # Build the native executable first (no local GraalVM needed, Docker is enough):
 #
@@ -10,7 +10,7 @@
 #   docker build -f src/main/docker/Dockerfile.native -t inexogy-proxy .
 #   docker run -i --rm -p 8080:8080 inexogy-proxy
 ###
-FROM quay.io/quarkus/ubi9-quarkus-micro-image:2.0
+FROM quay.io/quarkus/ubi10-quarkus-micro-image:2.0
 WORKDIR /work/
 RUN chown 1001 /work \
     && chmod "g+rwX" /work \

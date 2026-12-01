@@ -103,7 +103,7 @@ Requirements: Java 21 and Docker. Maven is provided via the wrapper.
 
 # build the native executable inside a container (no local GraalVM needed)
 ./mvnw package -Dnative -Dquarkus.native.container-build=true
-docker build -f src/main/docker/Dockerfile.native-distroless -t inexogy-proxy .
+docker build -f src/main/docker/Dockerfile.native -t inexogy-proxy .
 ```
 
 The GitHub Action runs the tests on every push and pull request. It builds the native

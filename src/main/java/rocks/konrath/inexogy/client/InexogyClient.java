@@ -20,8 +20,9 @@ import jakarta.inject.Inject;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.jboss.logging.Logger;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 import rocks.konrath.inexogy.client.OAuth1Signer.Credentials;
 
@@ -121,8 +122,14 @@ public class InexogyClient {
 		String consumerJson = send(HttpRequest.newBuilder(URI.create(baseUrl + "/oauth1/consumer_token"))
 				.header("Content-Type", "application/x-www-form-urlencoded; charset=utf-8")
 				.POST(HttpRequest.BodyPublishers.ofString(toForm(Map.of("client", client)))), "consumer token");
-		JsonNode consumerNode = objectMapper.readTree(consumerJson);
-		Credentials consumer = new Credentials(consumerNode.path("key").asText(), consumerNode.path("secret").asText());
+		JsonNode consumerNode;
+		try {
+			consumerNode = objectMapper.readTree(consumerJson);
+		} catch (JacksonException e) {
+			// Jackson 3 exceptions are unchecked; keep treating an invalid API response as I/O error (-> 502)
+			throw new IOException("invalid consumer token response", e);
+		}
+		Credentials consumer = new Credentials(consumerNode.path("key").asString(""), consumerNode.path("secret").asString(""));
 
 		// 2. request token
 		URI requestTokenUri = URI.create(baseUrl + "/oauth1/request_token");
