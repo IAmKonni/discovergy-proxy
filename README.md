@@ -4,6 +4,14 @@
 
 This project is a Quarkus-based proxy for the `/last_reading` endpoint of the [inexogy API](https://api.inexogy.com/docs/) (formerly Discovergy). The proxy handles the OAuth 1.0a authorization and exposes the data on an endpoint without authorization, which is easier to integrate into tools and platforms such as Node-RED or Home Assistant.
 
+## Migrating from discovergy-proxy
+
+This project was previously called `discovergy-proxy` (Discovergy has been renamed to inexogy).
+
+* The Docker image is now `iamkonni/inexogy-proxy`. The old image `iamkonni/discovergy-proxy` no longer receives updates, so change the `image:` line in your compose file.
+* The environment variables are now called `INEXOGY_*`. The old names (`DISCOVERGY_EMAIL`, `DISCOVERGY_PASSWORD`, `DISCOVERGY_CLIENTID`, `DISCOVERGY_BASE_URL`, … as well as `discovergy.*`) still work as a fallback, so existing setups keep running without changes.
+* The old GitHub URL redirects to this repository.
+
 ## Installation / Setup
 
 The REST endpoint is exposed on port 8080.
@@ -24,10 +32,6 @@ services:
     ports:
       - "8080:8080"
 ```
-
-The old variable names from the Discovergy era (`DISCOVERGY_EMAIL`, `DISCOVERGY_PASSWORD`, `DISCOVERGY_CLIENTID`, `DISCOVERGY_BASE_URL`, … as well as `discovergy.*`) still work as a fallback.
-
-> **Note:** This project was previously called `discovergy-proxy`, the Docker image is now `iamkonni/inexogy-proxy`.
 
 Optional environment variables:
 
