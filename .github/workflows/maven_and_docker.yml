@@ -145,3 +145,19 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           annotations: ${{ steps.meta.outputs.annotations }}
+
+      # Keeps the Docker Hub "Overview" in sync with README.md on every image push.
+      # GHCR needs no extra step: it shows the repository README because the image
+      # carries the org.opencontainers.image.source label (set by docker/metadata-action).
+      # Note: DOCKER_PASSWORD must be a Docker Hub access token with
+      # "Read, Write, Delete" scope - a "Read & Write" token cannot update descriptions.
+      - name: Update Docker Hub description from README
+        if: github.event_name != 'pull_request'
+        uses: peter-evans/dockerhub-description@v4
+        with:
+          username: ${{ secrets.DOCKER_USER }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+          repository: ${{ secrets.DOCKER_USER }}/${{ env.IMAGE_NAME }}
+          readme-filepath: ./README.md
+          # Rewrites relative links/images in the README to absolute GitHub URLs
+          enable-url-completion: true
