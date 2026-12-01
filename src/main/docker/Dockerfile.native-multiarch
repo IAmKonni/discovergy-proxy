@@ -1,5 +1,8 @@
 ####
-# Multi-arch variant of Dockerfile.native-distroless, used by the GitHub Action.
+# Multi-arch variant of Dockerfile.native, used by the GitHub Action.
+#
+# Based on the UBI 10 micro image: native executables built with Quarkus 4 (UBI 10 Mandrel
+# builder) need the glibc of UBI 10 and don't run on UBI 9 or Debian based (distroless) images.
 #
 # It expects one native executable per architecture, built on a runner of that
 # architecture:
@@ -13,14 +16,15 @@
 #     -f src/main/docker/Dockerfile.native-multiarch .
 #
 # The Dockerfile only copies files (no RUN), so no QEMU emulation is needed.
-# For a local single-arch build use Dockerfile.native-distroless.
+# For a local single-arch build use Dockerfile.native.
 ###
-FROM quay.io/quarkus/quarkus-distroless-image:2.0
+FROM quay.io/quarkus/ubi10-quarkus-micro-image:2.0
+WORKDIR /work/
 ARG TARGETARCH
 # --chmod because workflow artifacts don't keep the executable bit
-COPY --chmod=0755 target/runner-${TARGETARCH}/*-runner /application
+COPY --chown=1001:root --chmod=0755 target/runner-${TARGETARCH}/*-runner /work/application
 
 EXPOSE 8080
-USER nonroot
+USER 1001
 
-ENTRYPOINT ["/application", "-Dquarkus.http.host=0.0.0.0"]
+ENTRYPOINT ["./application", "-Dquarkus.http.host=0.0.0.0"]
