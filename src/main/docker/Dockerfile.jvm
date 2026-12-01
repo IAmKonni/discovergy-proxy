@@ -7,8 +7,8 @@
 #
 # Then build and run the image:
 #
-#   docker build -f src/main/docker/Dockerfile.jvm -t discovergy-proxy-jvm .
-#   docker run -i --rm -p 8080:8080 discovergy-proxy-jvm
+#   docker build -f src/main/docker/Dockerfile.jvm -t inexogy-proxy-jvm .
+#   docker run -i --rm -p 8080:8080 inexogy-proxy-jvm
 ###
 FROM registry.access.redhat.com/ubi9/openjdk-21-runtime:1.23
 

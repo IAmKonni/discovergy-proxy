@@ -1,4 +1,4 @@
-package rocks.konrath.discovergy.client;
+package rocks.konrath.inexogy.client;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -9,7 +9,7 @@ import java.util.TreeMap;
 
 import org.junit.jupiter.api.Test;
 
-import rocks.konrath.discovergy.client.OAuth1Signer.Credentials;
+import rocks.konrath.inexogy.client.OAuth1Signer.Credentials;
 
 class OAuth1SignerTest {
 

@@ -1,4 +1,4 @@
-package rocks.konrath.discovergy;
+package rocks.konrath.inexogy;
 
 import jakarta.ws.rs.container.ContainerRequestContext;
 

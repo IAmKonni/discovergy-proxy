@@ -1,4 +1,4 @@
-package rocks.konrath.discovergy.client;
+package rocks.konrath.inexogy.client;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -17,7 +17,7 @@ import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 
 import io.quarkus.test.common.QuarkusTestResourceLifecycleManager;
-import rocks.konrath.discovergy.client.OAuth1Signer.Credentials;
+import rocks.konrath.inexogy.client.OAuth1Signer.Credentials;
 
 /**
  * Small in-process fake of the inexogy API that implements the OAuth 1.0a flow and
@@ -51,10 +51,10 @@ public class FakeInexogyApi implements QuarkusTestResourceLifecycleManager {
 		server.start();
 		String url = "http://127.0.0.1:" + server.getAddress().getPort();
 		return Map.of(
-				"discovergy.base-url", url + BASE,
-				"discovergy.email", EMAIL,
-				"discovergy.password", PASSWORD,
-				"discovergy.clientid", "test-client");
+				"inexogy.base-url", url + BASE,
+				"inexogy.email", EMAIL,
+				"inexogy.password", PASSWORD,
+				"inexogy.clientid", "test-client");
 	}
 
 	@Override

@@ -7,8 +7,8 @@
 #
 # Then build and run the image:
 #
-#   docker build -f src/main/docker/Dockerfile.native -t discovergy-proxy .
-#   docker run -i --rm -p 8080:8080 discovergy-proxy
+#   docker build -f src/main/docker/Dockerfile.native -t inexogy-proxy .
+#   docker run -i --rm -p 8080:8080 inexogy-proxy
 ###
 FROM quay.io/quarkus/ubi9-quarkus-micro-image:2.0
 WORKDIR /work/

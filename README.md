@@ -1,6 +1,6 @@
-# discovergy-proxy
+# inexogy-proxy
 
-[![Maven and Docker build](https://github.com/IAmKonni/discovergy-proxy/actions/workflows/maven_and_docker.yml/badge.svg)](https://github.com/IAmKonni/discovergy-proxy/actions/workflows/maven_and_docker.yml)
+[![Maven and Docker build](https://github.com/IAmKonni/inexogy-proxy/actions/workflows/maven_and_docker.yml/badge.svg)](https://github.com/IAmKonni/inexogy-proxy/actions/workflows/maven_and_docker.yml)
 
 This project is a Quarkus-based proxy for the `/last_reading` endpoint of the [inexogy API](https://api.inexogy.com/docs/) (formerly Discovergy). The proxy handles the OAuth 1.0a authorization and exposes the data on an endpoint without authorization, which is easier to integrate into tools and platforms such as Node-RED or Home Assistant.
 
@@ -12,28 +12,30 @@ Example docker-compose file. Replace the environment variables with your persona
 
 ```docker-compose.yml
 services:
-  discovergy-proxy:
-    image: iamkonni/discovergy-proxy:latest
-    container_name: discovergy-proxy
+  inexogy-proxy:
+    image: iamkonni/inexogy-proxy:latest
+    container_name: inexogy-proxy
     environment:
       - TZ=Europe/Berlin
-      - DISCOVERGY_EMAIL=***your_mail_address***
-      - DISCOVERGY_PASSWORD=***your_password***
-      - DISCOVERGY_CLIENTID=***a_client_name_you_choose***
+      - INEXOGY_EMAIL=***your_mail_address***
+      - INEXOGY_PASSWORD=***your_password***
+      - INEXOGY_CLIENTID=***a_client_name_you_choose***
     restart: unless-stopped
     ports:
       - "8080:8080"
 ```
 
-The previous variable names (`discovergy.email`, `discovergy.password`, `discovergy.clientid`) still work.
+The old variable names from the Discovergy era (`DISCOVERGY_EMAIL`, `DISCOVERGY_PASSWORD`, `DISCOVERGY_CLIENTID`, `DISCOVERGY_BASE_URL`, … as well as `discovergy.*`) still work as a fallback.
+
+> **Note:** This project was previously called `discovergy-proxy`, the Docker image is now `iamkonni/inexogy-proxy`.
 
 Optional environment variables:
 
 | Variable | Default | Description |
 |---|---|---|
-| `DISCOVERGY_BASE_URL` | `https://api.inexogy.com/public/v1` | Base URL of the API |
-| `DISCOVERGY_TIMEOUT` | `PT15S` | Timeout for API requests (ISO-8601 duration) |
-| `DISCOVERGY_TOKEN_LIFETIME` | `PT24H` | After this time the OAuth tokens are renewed proactively |
+| `INEXOGY_BASE_URL` | `https://api.inexogy.com/public/v1` | Base URL of the API |
+| `INEXOGY_TIMEOUT` | `PT15S` | Timeout for API requests (ISO-8601 duration) |
+| `INEXOGY_TOKEN_LIFETIME` | `PT24H` | After this time the OAuth tokens are renewed proactively |
 | `QUARKUS_LOG_CATEGORY__ROCKS_KONRATH__LEVEL` | `INFO` | Set to `DEBUG` to log incoming requests |
 
 Health and metrics endpoints: `/q/health`, `/q/health/live`, `/q/health/ready`, `/q/metrics`.
@@ -84,7 +86,7 @@ Requirements: Java 21 and Docker. Maven is provided via the wrapper.
 
 # build the native executable inside a container (no local GraalVM needed)
 ./mvnw package -Dnative -Dquarkus.native.container-build=true
-docker build -f src/main/docker/Dockerfile.native-distroless -t discovergy-proxy .
+docker build -f src/main/docker/Dockerfile.native-distroless -t inexogy-proxy .
 ```
 
 The GitHub Action runs the tests on every push and pull request, builds the native image
